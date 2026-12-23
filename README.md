@@ -103,7 +103,18 @@ storage/
 └── logs/           # session output logs
 ```
 
-With PostgreSQL (`DBSTORE=true`), projects live in the `nodes` table, with `histories` tracking the inheritance chain. The old `publishes` table is deprecated; publication/status metadata now lives in the linked external system (TC). See `backend/dac_web/db/schema.sql`.
+With PostgreSQL (`DBSTORE=true`), projects live in the `nodes` table, with `histories` tracking the inheritance chain. The old `publishes` table is deprecated; publication/status metadata now lives in the linked external system (TC). The idempotent schema (`dac_web/db/schema.sql`) is applied automatically on startup; no manual PostgreSQL init script is required.
+
+Downstream applications reusing the library can apply the same schema to their database connection:
+
+```python
+from dac_web.db.schema import ensure_schema
+
+async with pool.acquire() as conn:
+    await ensure_schema(conn)
+```
+
+`SCHEMA_PATH` and `schema_sql()` are also exported from `dac_web.db.schema`; the SQL file is included in the built Python package.
 
 ## Development
 

@@ -41,6 +41,7 @@ Browser (SPA) ──→ FastAPI backend (:8000) ──→ per-session subprocess
 │       │   └── handler.py             # DAC framework routes: data/context/action CRUD
 │       └── db/
 │           ├── connection.py          # asyncpg pool, get_db() dependency
+│           ├── schema.py              # ensure_schema(), SCHEMA_PATH, schema_sql()
 │           └── schema.sql             # tables: nodes, histories (publishes deprecated)
 ├── dac-frontend/                      # PRIMARY frontend (Svelte 5)
 │   ├── package.json                   # deps: svelte, @sveltestrap/sveltestrap, sv-router, axios
@@ -98,6 +99,7 @@ Browser (SPA) ──→ FastAPI backend (:8000) ──→ per-session subprocess
 - `SESSID_KEY = "dac-sess_id"` — set as header on all requests after session creation
 
 ### Database
+- Schema is bundled at `dac_web/db/schema.sql`, applied idempotently on startup, and exposed to downstream packages via `dac_web.db.schema.ensure_schema(conn)`
 - **`nodes`**: `id UUID`, `content JSONB`, `creator_signature VARCHAR(20)`, `valid BOOLEAN`
 - **`histories`**: tracks inheritance chain (`node_id` → `inherit_from_id`)
 - **`publishes`**: deprecated; status is now read from the linked external system

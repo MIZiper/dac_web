@@ -11,7 +11,6 @@
                 "&&",
                 "podman run -it --rm --name dac_postgres",
                 "-e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=password -e POSTGRES_DB=dac -p 5431:5432",
-                "-v ./dac_web/db/:/docker-entrypoint-initdb.d/",
                 "postgres"
             ],
             "problemMatcher": []

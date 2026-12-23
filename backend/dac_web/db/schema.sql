@@ -1,6 +1,12 @@
 -- Deprecated: publication/review status is owned by the external TC system.
 -- Kept only for existing databases; new code does not read or write this table.
-CREATE TYPE PubStatus AS ENUM ('Registered', 'Approved', 'Rejected', 'Deleted');
+DO $$
+BEGIN
+    CREATE TYPE PubStatus AS ENUM ('Registered', 'Approved', 'Rejected', 'Deleted');
+EXCEPTION
+    WHEN duplicate_object THEN NULL;
+END
+$$;
 
 CREATE TABLE IF NOT EXISTS nodes (
     id UUID PRIMARY KEY DEFAULT uuidv7(), -- Require PostgreSQL 18+, for native uuid v7 support
@@ -20,6 +26,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS node_updated_at_trigger ON nodes;
 CREATE TRIGGER node_updated_at_trigger
 BEFORE UPDATE ON nodes
 FOR EACH ROW
