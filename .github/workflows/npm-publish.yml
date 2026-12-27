@@ -1,5 +1,6 @@
-# This workflow will run tests using node and then publish a package to GitHub Packages when a release is created
-# For more information see: https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages
+# Publish @mizip/dac_web when a GitHub release is published.
+# The package publishes TypeScript/Svelte source directly, so there is no build
+# step; verify the source typecheck and tarball contents before publishing.
 
 name: Node.js Package
 
@@ -25,4 +26,15 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org/
       - run: npm install
+      - name: Typecheck package
+        run: npm run check
+      - name: Verify package contents
+        run: |
+          mkdir -p /tmp/npm-pack
+          npm pack --pack-destination /tmp/npm-pack
+          tar -tzf /tmp/npm-pack/*.tgz | grep -q 'package/src/index.ts'
+          if tar -tzf /tmp/npm-pack/*.tgz | grep -q 'package/dist-lib/'; then
+            echo "Unexpected dist-lib in npm tarball" >&2
+            exit 1
+          fi
       - run: npm publish --tag latest

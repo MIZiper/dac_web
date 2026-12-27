@@ -1,6 +1,6 @@
 {
   "name": "@mizip/dac_web",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "DAC web version frontend with Svelte",
   "keywords": [
     "dac",
@@ -26,13 +26,14 @@
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
     "@tsconfig/svelte": "^5.0.4",
-    "svelte": "^5.23.1",
-    "svelte-check": "^4.1.5",
+    "svelte": "^5.46.4",
+    "svelte-check": "^4.8.2",
     "sv-router": "^0.12.0",
-    "typescript": "~5.7.2",
-    "vite": "^6.3.1"
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6"
   },
   "dependencies": {
     "@codemirror/lang-json": "^6.0.2",

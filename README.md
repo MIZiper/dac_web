@@ -137,6 +137,8 @@ cd backend && uv run uvicorn dac_web.main:app --host 0.0.0.0 --port 8000
 
 Local VS Code tasks use the fixed development ports PostgreSQL `5431`, backend `8031` and frontend `5131`; the container keeps port `8000` internally.
 
+Downstream Vite dev servers consuming the source-published `@mizip/dac_web` package should add it to `optimizeDeps.exclude` (or set `vitePlugin.prebundleSvelteLibraries: false` in `svelte.config.js`) so `vite-plugin-svelte` does not prebundle its `.svelte.ts` rune modules without TypeScript preprocessing.
+
 ## License
 
 Apache-2.0. See the backend package metadata (`backend/pyproject.toml`) for details.
