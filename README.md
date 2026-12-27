@@ -128,6 +128,9 @@ cd dac-frontend && npx svelte-check --tsconfig ./tsconfig.app.json
 # Frontend build
 cd dac-frontend && pnpm build
 
+# Frontend package tarball (publishes src directly)
+cd dac-frontend && pnpm pack
+
 # Backend
 cd backend && uv run uvicorn dac_web.main:app --host 0.0.0.0 --port 8000
 ```

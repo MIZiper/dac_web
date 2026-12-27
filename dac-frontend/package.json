@@ -1,6 +1,6 @@
 {
   "name": "@mizip/dac_web",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "DAC web version frontend with Svelte",
   "keywords": [
     "dac",
@@ -18,20 +18,19 @@
   "license": "Apache-2.0",
   "author": "MIZiper",
   "type": "module",
+  "svelte": "./src/index.ts",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:svelte": "svelte-package -i src -o dist-lib",
-    "prepublishOnly": "npm run build:svelte",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
   "devDependencies": {
-    "@sveltejs/package": "^2.5.7",
     "@sveltejs/vite-plugin-svelte": "^5.0.3",
     "@tsconfig/svelte": "^5.0.4",
     "svelte": "^5.23.1",
     "svelte-check": "^4.1.5",
+    "sv-router": "^0.12.0",
     "typescript": "~5.7.2",
     "vite": "^6.3.1"
   },
@@ -41,7 +40,6 @@
     "@sveltestrap/sveltestrap": "^7.1.0",
     "axios": "^1.13.2",
     "keycloak-js": "^26.1.0",
-    "sv-router": "^0.11.1",
     "svelte-codemirror-editor": "^2.1.0",
     "yaml": "^2.8.2"
   },
@@ -49,14 +47,14 @@
     ".": {
       "types": "./src/index.ts",
       "svelte": "./src/index.ts",
-      "default": "./dist-lib/index.js"
+      "default": "./src/index.ts"
     }
   },
   "files": [
-    "dist-lib",
     "src"
   ],
   "peerDependencies": {
-    "svelte": "^4.0.0 || ^5.0.0"
+    "svelte": "^4.0.0 || ^5.0.0",
+    "sv-router": "^0.12.0"
   }
 }

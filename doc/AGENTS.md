@@ -116,6 +116,7 @@ Browser (SPA) ──→ FastAPI backend (:8000) ──→ per-session subprocess
 ## Important Conventions
 
 - **DO NOT expose `creator_signature`** — it's a password-like field, never display or return to frontend
+- `@mizip/dac_web` publishes TypeScript/Svelte source directly: `exports` (`types`/`svelte`/`default`) point to `./src/index.ts`, `files` only includes `src`; there is no `svelte-package`/`dist-lib` build. `sv-router` is a peer + dev dependency (shared router via Svelte context).
 - Session termination: `onDestroy` of MainPage calls `/api/term` via `cleanupAnalysis`; `beforeunload` is fallback for tab close
 - All API handlers use `try/catch` → set `appdata.errorMessage` → Toast displayed via `$effect`
 - YAML serialization uses the `yaml` npm package; error messages shown in Toast
