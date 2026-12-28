@@ -15,7 +15,7 @@ Browser (SPA) ──→ FastAPI backend (:8000) ──→ per-session subprocess
 - **Frontend**: Svelte 5 SPA served as static files by FastAPI in production
 - **Backend**: FastAPI manages sessions, proxies `/app/*` to session subprocesses
 - **Sessions**: Each analysis session is a Python subprocess (`dac_web.app.entry`), isolated by UUID
-- **Storage**: PostgreSQL (`nodes` table for projects, `histories` for inheritance), or flat JSON files if DB unavailable. The old `publishes` table is deprecated; publication/status is owned by an external RDB system.
+- **Storage**: PostgreSQL (`nodes` table for projects, `histories` for inheritance), or flat JSON files if DB unavailable. Publication/status is owned by an external RDB system.
 - **RDB links**: users create a `SourceItem.v00` in RDB, then link it from `ExternalLinkPanel`; the backend sends `data_type=dac_web.project` and RDB flips the node type. Frozen status is read from `state.frozen` with `EXTERNAL_FROZEN_STATUSES` as fallback.
 - **RDB push**: `PushDataToRdbAction` (registered in `dac_web/scenarios/0.base.yaml`) converts `TimeData`/`FreqDomainData` to `Tabular.v00` and calls `PUT /api/nodes/{id}/push/data`. `PushConfigTask.svelte` picks the data node, target item and append/replace mode.
 
@@ -42,7 +42,7 @@ Browser (SPA) ──→ FastAPI backend (:8000) ──→ per-session subprocess
 │       └── db/
 │           ├── connection.py          # asyncpg pool, get_db() dependency
 │           ├── schema.py              # ensure_schema(), SCHEMA_PATH, schema_sql()
-│           └── schema.sql             # tables: nodes, histories (publishes deprecated)
+│           └── schema.sql             # tables: nodes, histories
 ├── dac-frontend/                      # PRIMARY frontend (Svelte 5)
 │   ├── package.json                   # deps: svelte, @sveltestrap/sveltestrap, sv-router, axios
 │   ├── vite.config.ts                 # proxies /api, /app, /api/mpl to backend
@@ -102,7 +102,7 @@ Browser (SPA) ──→ FastAPI backend (:8000) ──→ per-session subprocess
 - Schema is bundled at `dac_web/db/schema.sql`, applied idempotently on startup, and exposed to downstream packages via `dac_web.db.schema.ensure_schema(conn)`
 - **`nodes`**: `id UUID`, `content JSONB`, `creator_signature VARCHAR(20)`, `valid BOOLEAN`
 - **`histories`**: tracks inheritance chain (`node_id` → `inherit_from_id`)
-- **`publishes`**: deprecated; status is now read from the linked external system
+- Publication status is read from the linked external system (RDB); `dac_web` has no publish table.
 - Config stored as `{"dac": {...}, "dac_web": {"version": ..., "signature": ...}}`
 
 ### Routes (sv-router hash-based)

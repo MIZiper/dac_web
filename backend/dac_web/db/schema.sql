@@ -1,12 +1,7 @@
--- Deprecated: publication/review status is owned by the external RDB system.
--- Kept only for existing databases; new code does not read or write this table.
-DO $$
-BEGIN
-    CREATE TYPE PubStatus AS ENUM ('Registered', 'Approved', 'Rejected', 'Deleted');
-EXCEPTION
-    WHEN duplicate_object THEN NULL;
-END
-$$;
+-- Legacy publication objects are no longer used; publication/review status is
+-- owned by the external RDB system. Drop them from existing databases as well.
+DROP TABLE IF EXISTS publishes;
+DROP TYPE IF EXISTS PubStatus;
 
 CREATE TABLE IF NOT EXISTS nodes (
     id UUID PRIMARY KEY DEFAULT uuidv7(), -- Require PostgreSQL 18+, for native uuid v7 support
@@ -37,17 +32,6 @@ CREATE TABLE IF NOT EXISTS histories (
     inherit_from_id UUID NOT NULL,
     FOREIGN KEY (node_id) REFERENCES nodes(id) ON DELETE CASCADE,
     FOREIGN KEY (inherit_from_id) REFERENCES nodes(id) ON DELETE CASCADE
-);
-
--- Deprecated: see PubStatus above.
-CREATE TABLE IF NOT EXISTS publishes (
-    id UUID PRIMARY KEY DEFAULT uuidv7(),
-    title VARCHAR(50),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    status PubStatus, -- Registered, Approved, Rejected, Deleted
-    node_id UUID NOT NULL,
-    user_id VARCHAR(255),
-    FOREIGN KEY (node_id) REFERENCES nodes(id) ON DELETE CASCADE
 );
 
 CREATE INDEX IF NOT EXISTS idx_nodes_valid_created ON nodes(valid, created_at DESC);

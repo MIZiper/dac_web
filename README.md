@@ -103,7 +103,7 @@ storage/
 └── logs/           # session output logs
 ```
 
-With PostgreSQL (`DBSTORE=true`), projects live in the `nodes` table, with `histories` tracking the inheritance chain. The old `publishes` table is deprecated; publication/status metadata now lives in the linked external system (RDB). The idempotent schema (`dac_web/db/schema.sql`) is applied automatically on startup; no manual PostgreSQL init script is required.
+With PostgreSQL (`DBSTORE=true`), projects live in the `nodes` table, with `histories` tracking the inheritance chain. Publication/status metadata lives in the linked external system (RDB); `dac_web` has no publish table. The idempotent schema (`dac_web/db/schema.sql`) is applied automatically on startup; no manual PostgreSQL init script is required.
 
 Downstream applications reusing the library can apply the same schema to their database connection:
 
