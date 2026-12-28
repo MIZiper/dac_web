@@ -31,7 +31,7 @@
     let selectedTitle = $state("");
     let selectedData = $state("");
     let mode = $state("a");
-    let tcUiUrl = $state("");
+    let rdbUiUrl = $state("");
 
     interface CandidateData {
         qname: string;
@@ -62,9 +62,9 @@
     async function loadConfig() {
         try {
             const res = await ax_api.get("/config");
-            tcUiUrl = res.data?.external_system_ui_url || "";
+            rdbUiUrl = res.data?.external_system_ui_url || "";
         } catch {
-            tcUiUrl = "";
+            rdbUiUrl = "";
         }
     }
 
@@ -72,12 +72,12 @@
         loading = true;
         error = "";
         try {
-            const res = await ax_api.get("/tc/push-candidates", {
+            const res = await ax_api.get("/rdb/push-candidates", {
                 params: { q: query, page_size: 30 },
             });
             candidates = res.data?.items || [];
         } catch (e: any) {
-            error = e?.response?.data?.message || e?.message || "Failed to search TC";
+            error = e?.response?.data?.message || e?.message || "Failed to search RDB";
         } finally {
             loading = false;
         }
@@ -94,7 +94,7 @@
             return;
         }
         if (!selectedNodeId) {
-            error = "Select a TC item";
+            error = "Select an RDB item";
             return;
         }
         if (!projectId || projectId === "new") {
@@ -132,7 +132,7 @@
 </script>
 
 <Modal {isOpen} size="lg">
-    <ModalHeader>Push data to TC</ModalHeader>
+    <ModalHeader>Push data to RDB</ModalHeader>
     <ModalBody>
         {#if projectId === "new"}
             <div class="alert alert-warning py-2 small">
@@ -156,23 +156,23 @@
             <option value="w">Replace — overwrite the item content</option>
         </select>
 
-        <label class="form-label" for="push-tc-query">TC target</label>
+        <label class="form-label" for="push-rdb-query">RDB target</label>
         <div class="d-flex gap-2 mb-2">
             <Input
-                id="push-tc-query"
-                placeholder="Search TC items"
+                id="push-rdb-query"
+                placeholder="Search RDB items"
                 bind:value={query}
                 onkeydown={(e) => { if (e.key === "Enter") search(); }}
             />
             <Button color="secondary" onclick={search} disabled={loading}>Search</Button>
-            {#if tcUiUrl}
+            {#if rdbUiUrl}
                 <a
                     class="btn btn-outline-primary"
-                    href={`${tcUiUrl.replace(/\/$/, "")}/new?type=SourceItem.v00`}
+                    href={`${rdbUiUrl.replace(/\/$/, "")}/new?type=SourceItem.v00`}
                     target="_blank"
                     rel="noreferrer"
                 >
-                    Create in TC
+                    Create in RDB
                 </a>
             {/if}
         </div>
@@ -207,7 +207,7 @@
                 {/each}
             </div>
         {:else if !loading}
-            <p class="small text-muted mb-0">No pushable TC items found.</p>
+            <p class="small text-muted mb-0">No pushable RDB items found.</p>
         {/if}
     </ModalBody>
     <ModalFooter>

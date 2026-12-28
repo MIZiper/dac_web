@@ -43,8 +43,8 @@ class Settings(BaseSettings):
     project_save_dir: str = "./storage/projects_save"
     """Directory for published/shared project JSON files (file-based storage)."""
 
-    external_system: str = "tc"
-    """External catalog/process system used for resource links (tc or windchill)."""
+    external_system: str = "rdb"
+    """External catalog/process system used for resource links (rdb or windchill)."""
 
     external_system_url: str = "http://localhost:8030"
     """Backend base URL of the external system."""

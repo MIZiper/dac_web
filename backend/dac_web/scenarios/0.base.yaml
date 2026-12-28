@@ -3,4 +3,4 @@ inherit: /dac/scenarios/0.base.yaml
 
 actions:
   dac.core.data.SimpleDefinition:
-  - dac_web.actions.PushDataToTCAction
+  - dac_web.actions.PushDataToRdbAction

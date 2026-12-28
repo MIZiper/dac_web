@@ -20,8 +20,8 @@ DAC web is a browser-based data analysis application built on the [DAC](http://g
 - **Import / export** — export project configs and import them back, with a two-phase preview that proposes action replacements for review
 - **Optional authentication** — Keycloak-based login (JWT); degrades gracefully when disabled
 - **Dual storage** — PostgreSQL or flat JSON files, controlled by `DBSTORE`
-- **TC catalog links** — create a unified Source Item in TC, then link it from the project; TC fills in `dac_web.project`. Only the link identity (provider, id, URL) is stored — status is never cached. The project list refreshes linked statuses on read (short in-process cache); when TC is unreachable the link shows `state unavailable`, the project is read-only, and unlink is rejected; Save As remains available and does not inherit the link
-- **TC result push** — `Push data to TC` action converts `TimeData`/`FreqDomainData` to `Tabular.v00` and appends it to a TC item; frozen items reject pushes
+- **RDB catalog links** — create a unified Source Item in RDB, then link it from the project; RDB fills in `dac_web.project`. Only the link identity (provider, id, URL) is stored — status is never cached. The project list refreshes linked statuses on read (short in-process cache); when RDB is unreachable the link shows `state unavailable`, the project is read-only, and unlink is rejected; Save As remains available and does not inherit the link
+- **RDB result push** — `Push data to RDB` action converts `TimeData`/`FreqDomainData` to `Tabular.v00` and appends it to an RDB item; frozen items reject pushes
 
 ## Architecture
 
@@ -78,11 +78,11 @@ podman run -p 8000:8000 dac_web
 | `KEYCLOAK_CLIENT_ID` | `` | Keycloak client ID |
 | `KEYCLOAK_CLIENT_SECRET` | `` | Keycloak client secret |
 | `ADMIN_ROLE` | `tap:admin` | Keycloak role required for admin access |
-| `EXTERNAL_SYSTEM` | `tc` | External catalog/process system (`tc`; WindChill planned) |
+| `EXTERNAL_SYSTEM` | `rdb` | External catalog/process system (`rdb`; WindChill planned) |
 | `EXTERNAL_SYSTEM_URL` | `http://localhost:8030` | External system API base URL |
 | `EXTERNAL_SYSTEM_UI_URL` | `http://localhost:5130` | External system browser URL |
 | `EXTERNAL_FROZEN_STATUSES` | `pending_review,published,archived` | External statuses that lock the project |
-| `PUBLIC_BASE_URL` | `http://localhost:5131` | Public URL written into TC source links |
+| `PUBLIC_BASE_URL` | `http://localhost:5131` | Public URL written into RDB source links |
 | `FRONTEND_DIST` | `/app/frontend-dist` | Directory containing the built frontend |
 | `PROJECT_DIR` | `/app/storage/projects` | Active project files (file storage) |
 | `PROJECT_SAVE_DIR` | `/app/storage/projects_save` | Published/shared projects (file storage) |
@@ -103,7 +103,7 @@ storage/
 └── logs/           # session output logs
 ```
 
-With PostgreSQL (`DBSTORE=true`), projects live in the `nodes` table, with `histories` tracking the inheritance chain. The old `publishes` table is deprecated; publication/status metadata now lives in the linked external system (TC). The idempotent schema (`dac_web/db/schema.sql`) is applied automatically on startup; no manual PostgreSQL init script is required.
+With PostgreSQL (`DBSTORE=true`), projects live in the `nodes` table, with `histories` tracking the inheritance chain. The old `publishes` table is deprecated; publication/status metadata now lives in the linked external system (RDB). The idempotent schema (`dac_web/db/schema.sql`) is applied automatically on startup; no manual PostgreSQL init script is required.
 
 Downstream applications reusing the library can apply the same schema to their database connection:
 

@@ -722,21 +722,21 @@ async def list_external_link_candidates(
     return s.ExternalCandidatesResp(message="Candidates retrieved", items=items)
 
 
-@router.get("/tc/push-candidates", response_model=s.ExternalCandidatesResp)
-async def list_tc_push_candidates(
+@router.get("/rdb/push-candidates", response_model=s.ExternalCandidatesResp)
+async def list_rdb_push_candidates(
     request: Request,
     q: str = Query(""),
     page_size: int = Query(20, ge=1, le=100),
     current_user: dict | None = Depends(get_current_user),
 ):
     if current_user is None and is_keycloak_enabled():
-        _raise_http(401, "Authentication required", endpoint="/api/tc/push-candidates")
+        _raise_http(401, "Authentication required", endpoint="/api/rdb/push-candidates")
     try:
         items = await external.query_push_candidates(
             _bearer_token(request), q, page_size
         )
     except external.ExternalError as exc:
-        _raise_http(503, exc.detail, endpoint="/api/tc/push-candidates")
+        _raise_http(503, exc.detail, endpoint="/api/rdb/push-candidates")
     return s.ExternalCandidatesResp(message="Push candidates retrieved", items=items)
 
 

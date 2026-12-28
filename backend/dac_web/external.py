@@ -1,4 +1,4 @@
-"""Client for the external catalog/process system (TC in this release)."""
+"""Client for the external catalog/process system (RDB in this release)."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def _headers(token: Optional[str]) -> dict[str, str]:
 
 
 def _ensure_supported() -> None:
-    if settings.external_system != "tc":
+    if settings.external_system != "rdb":
         raise ExternalError(501, f"Unsupported external system: {settings.external_system}")
 
 

@@ -78,7 +78,7 @@
             );
             candidates = res.data.items || [];
         } catch (e: any) {
-            error = e?.response?.data?.detail || "Failed to search TC nodes";
+            error = e?.response?.data?.detail || "Failed to search RDB nodes";
         } finally {
             loading = false;
         }
@@ -98,7 +98,7 @@
             selectedId = "";
             candidates = [];
         } catch (e: any) {
-            error = e?.response?.data?.detail || "Failed to link TC node";
+            error = e?.response?.data?.detail || "Failed to link RDB node";
         } finally {
             loading = false;
             notify();
@@ -113,7 +113,7 @@
             link = null;
             reachable = true;
         } catch (e: any) {
-            error = e?.response?.data?.detail || "Failed to unlink TC node";
+            error = e?.response?.data?.detail || "Failed to unlink RDB node";
         } finally {
             loading = false;
             notify();
@@ -129,7 +129,7 @@
 {#if projectId && projectId !== "new"}
     <div class="border rounded px-3 py-2 mb-2 bg-body-tertiary">
         <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="small fw-semibold">TC catalog</span>
+            <span class="small fw-semibold">RDB catalog</span>
             {#if link}
                 {#if link.status}
                     <Badge color={link.frozen ? "warning" : "secondary"}>{link.status}</Badge>
@@ -138,7 +138,7 @@
                     <Badge color="danger">state unavailable</Badge>
                 {/if}
                 <a href={link.external_url} target="_blank" rel="noreferrer" class="small">
-                    Open in TC
+                    Open in RDB
                 </a>
                 <Button size="sm" color="outline-secondary" onclick={refresh} disabled={loading}>
                     Refresh
@@ -154,7 +154,7 @@
             {:else}
                 <span class="small text-muted">Not linked</span>
                 <Button size="sm" color="outline-primary" onclick={() => { pickerOpen = !pickerOpen; }}>
-                    Link TC node
+                    Link RDB node
                 </Button>
             {/if}
             {#if error}<span class="small text-danger">{error}</span>{/if}
@@ -163,19 +163,19 @@
         {#if pickerOpen && !link}
             <div class="mt-2">
                 <p class="small text-muted mb-2">
-                    Create a <strong>Source Item</strong> in TC first, then select it here.
+                    Create a <strong>Source Item</strong> in RDB first, then select it here.
                 </p>
                 <div class="d-flex gap-2">
                     <Input
                         type="text"
-                        placeholder="Search unlinked TC Source Items"
+                        placeholder="Search unlinked RDB Source Items"
                         bind:value={candidateQuery}
                         onkeydown={(e) => { if (e.key === "Enter") search(); }}
                     />
                     <Button color="secondary" onclick={search} disabled={loading}>Search</Button>
                 </div>
                 <div class="d-flex gap-2 mt-2">
-                    <Input type="text" placeholder="Or paste TC node ID" bind:value={selectedId} />
+                    <Input type="text" placeholder="Or paste RDB node ID" bind:value={selectedId} />
                     <Button color="primary" onclick={() => linkNode(selectedId)} disabled={loading}>
                         Link
                     </Button>

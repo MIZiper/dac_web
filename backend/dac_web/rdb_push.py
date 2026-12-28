@@ -1,8 +1,8 @@
-"""Convert DAC data nodes and push them into a TC item.
+"""Convert DAC data nodes and push them into an RDB item.
 
 The first supported shapes are ``TimeData`` and ``FreqDomainData``, both
-mapped onto TC's ``Tabular.v00`` content type. The source application records
-a contribution on TC so one item can collect results from several projects.
+mapped onto RDB's ``Tabular.v00`` content type. The source application records
+a contribution on RDB so one item can collect results from several projects.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ MAX_TOTAL_POINTS = 150_000
 MAX_CHANNELS = 200
 
 
-class TcPushError(RuntimeError):
+class RdbPushError(RuntimeError):
     pass
 
 
@@ -70,7 +70,7 @@ def _channel_payload(channel: Any, index: int, max_points: int) -> dict:
 def build_tabular_payload(channels: Iterable[Any]) -> dict:
     items = list(channels)
     if len(items) > MAX_CHANNELS:
-        raise TcPushError(
+        raise RdbPushError(
             f"Too many channels ({len(items)}); maximum is {MAX_CHANNELS}"
         )
     budget = max(1, MAX_TOTAL_POINTS // len(items))
@@ -80,7 +80,7 @@ def build_tabular_payload(channels: Iterable[Any]) -> dict:
         for index, channel in enumerate(items)
     ]
     if not payload_channels:
-        raise TcPushError("No channels to push")
+        raise RdbPushError("No channels to push")
     return {"type": "Tabular.v00", "channels": payload_channels}
 
 
@@ -95,7 +95,7 @@ def _frozen(state: dict) -> bool:
     return bool(state.get("status") in statuses)
 
 
-def push_payload_to_tc(
+def push_payload_to_rdb(
     action: Any,
     *,
     target_node_id: str,
@@ -106,25 +106,25 @@ def push_payload_to_tc(
     target_node_id = (target_node_id or "").strip()
     source_id = (source_id or "").strip()
     if not target_node_id:
-        raise TcPushError("target_node_id is not configured")
+        raise RdbPushError("target_node_id is not configured")
     if not source_id or source_id == "new":
-        raise TcPushError("Save the project before pushing results to TC")
+        raise RdbPushError("Save the project before pushing results to RDB")
     if mode not in {"a", "w"}:
-        raise TcPushError("mode must be 'a' or 'w'")
+        raise RdbPushError("mode must be 'a' or 'w'")
 
     base = settings.external_system_url.rstrip("/")
-    action.message(f"Checking TC item {target_node_id} ...")
+    action.message(f"Checking RDB item {target_node_id} ...")
     state_resp = action.auth_get(f"{base}/api/nodes/{target_node_id}/state")
     if state_resp.status_code == 404:
-        raise TcPushError("TC item not found")
+        raise RdbPushError("RDB item not found")
     if state_resp.status_code in (401, 403):
-        raise TcPushError("TC rejected the request; check your login and permissions")
+        raise RdbPushError("RDB rejected the request; check your login and permissions")
     if state_resp.status_code >= 400:
-        raise TcPushError(f"TC state request failed ({state_resp.status_code})")
+        raise RdbPushError(f"RDB state request failed ({state_resp.status_code})")
     state = state_resp.json()
     if _frozen(state):
-        raise TcPushError(
-            f"TC item is frozen (status '{state.get('status')}') and cannot be pushed"
+        raise RdbPushError(
+            f"RDB item is frozen (status '{state.get('status')}') and cannot be pushed"
         )
 
     source_url = f"{settings.public_base_url.rstrip('/')}/projects/{source_id}"
@@ -143,15 +143,15 @@ def push_payload_to_tc(
         },
     )
     if resp.status_code == 423:
-        raise TcPushError("TC item is frozen and cannot be pushed")
+        raise RdbPushError("RDB item is frozen and cannot be pushed")
     if resp.status_code in (401, 403):
-        raise TcPushError("TC rejected the push; check your login and permissions")
+        raise RdbPushError("RDB rejected the push; check your login and permissions")
     if resp.status_code >= 400:
         detail: Optional[str]
         try:
             detail = resp.json().get("detail")
         except ValueError:
             detail = resp.text
-        raise TcPushError(f"TC push failed: {detail}")
+        raise RdbPushError(f"RDB push failed: {detail}")
     action.message("Push complete")
     return resp.json()

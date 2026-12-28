@@ -1,4 +1,4 @@
--- Deprecated: publication/review status is owned by the external TC system.
+-- Deprecated: publication/review status is owned by the external RDB system.
 -- Kept only for existing databases; new code does not read or write this table.
 DO $$
 BEGIN

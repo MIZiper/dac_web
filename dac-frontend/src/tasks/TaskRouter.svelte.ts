@@ -22,7 +22,7 @@ export const taskHolder: {
             ["Example task", NameEditor],
             ["Pick data node", DataNodePicker],
         ],
-        "dac_web.actions.PushDataToTCAction": [
+        "dac_web.actions.PushDataToRdbAction": [
             ["Configure push target", PushConfigTask],
         ],
     },

@@ -108,7 +108,7 @@
                                 {/if}
                                 {#if p.external_link}
                                     {#if p.external_link.reachable === false || !p.external_link.status}
-                                        <Badge color="danger" class="ms-2">TC: state unavailable</Badge>
+                                        <Badge color="danger" class="ms-2">RDB: state unavailable</Badge>
                                     {:else}
                                         <a
                                             class="ms-2 text-decoration-none"
@@ -117,7 +117,7 @@
                                             rel="noreferrer"
                                         >
                                             <Badge color={p.external_link.frozen ? "warning" : "secondary"}>
-                                                TC: {p.external_link.status}
+                                                RDB: {p.external_link.status}
                                             </Badge>
                                         </a>
                                     {/if}

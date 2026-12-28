@@ -322,9 +322,9 @@
 {#if externalFrozen}
     <Alert color="warning" class="mb-0 py-2 text-center">
         {#if !externalReachable}
-            This project is read-only because its TC state is <b>unavailable</b>.
+            This project is read-only because its RDB state is <b>unavailable</b>.
         {:else}
-            This project is read-only because its TC status is <b>{externalStatus || "frozen"}</b>.
+            This project is read-only because its RDB status is <b>{externalStatus || "frozen"}</b>.
         {/if}
         Save is disabled, but <b>Save As</b> is still available.
     </Alert>

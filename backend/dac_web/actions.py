@@ -3,11 +3,11 @@
 Usage:
     from dac_web.actions import AuthenticatedActionBase
 
-    class FetchFromTCBackend(AuthenticatedActionBase):
-        CAPTION = "Fetch TC resource"
+    class FetchFromRdbBackend(AuthenticatedActionBase):
+        CAPTION = "Fetch RDB resource"
 
         def __call__(self, resource_id: str) -> DataNode:
-            resp = self.auth_get(f"http://tc-backend:8000/api/nodes/{resource_id}")
+            resp = self.auth_get(f"http://rdb-backend:8000/api/nodes/{resource_id}")
             resp.raise_for_status()
             ...
 """
@@ -19,7 +19,7 @@ from dac.core.actions import ProcessActionBase
 from dac.modules.nvh.data import FreqDomainData
 from dac.modules.timedata import TimeData
 
-from dac_web.tc_push import build_tabular_payload, push_payload_to_tc
+from dac_web.rdb_push import build_tabular_payload, push_payload_to_rdb
 
 
 class AuthenticatedActionBase(ProcessActionBase):
@@ -83,10 +83,10 @@ class AuthenticatedActionBase(ProcessActionBase):
         return self.auth_request("DELETE", url, **kwargs)
 
 
-class PushDataToTCAction(AuthenticatedActionBase):
-    """Push a DAC result into an existing TC item as ``Tabular.v00``."""
+class PushDataToRdbAction(AuthenticatedActionBase):
+    """Push a DAC result into an existing RDB item as ``Tabular.v00``."""
 
-    CAPTION = "Push data to TC"
+    CAPTION = "Push data to RDB"
 
     def __call__(
         self,
@@ -97,7 +97,7 @@ class PushDataToTCAction(AuthenticatedActionBase):
         channels: list[TimeData] = None,
         spectra: list[FreqDomainData] = None,
     ) -> None:
-        """Push time-domain or frequency-domain data to a TC item.
+        """Push time-domain or frequency-domain data to an RDB item.
 
         ``mode='a'`` appends channels to an existing Tabular item, which is
         the normal choice when several analysis projects contribute to one
@@ -107,7 +107,7 @@ class PushDataToTCAction(AuthenticatedActionBase):
         if not selected:
             raise ValueError("No TimeData or FreqDomainData selected for push")
         payload = build_tabular_payload(selected)
-        push_payload_to_tc(
+        push_payload_to_rdb(
             self,
             target_node_id=target_node_id,
             source_id=source_id,

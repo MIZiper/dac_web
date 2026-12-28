@@ -102,7 +102,7 @@ class KeycloakStatus(BaseModel):
 
 
 class FrontendConfig(BaseModel):
-    external_system: str = "tc"
+    external_system: str = "rdb"
     external_system_ui_url: str = ""
     public_base_url: str = ""
 
